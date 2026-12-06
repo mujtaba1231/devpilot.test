@@ -47,7 +47,10 @@ class Cart:
 
     def apply_discount(self, percent: Decimal) -> None:
         """Apply a percentage discount to the whole cart."""
-        self.discount_percent = Decimal(percent)
+        d_percent = Decimal(percent)
+        if not (Decimal("0") <= d_percent <= Decimal("100")):
+            raise ValueError("discount percent must be between 0 and 100")
+        self.discount_percent = d_percent
 
     @property
     def item_count(self) -> int:

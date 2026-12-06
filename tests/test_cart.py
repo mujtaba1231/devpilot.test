@@ -49,3 +49,11 @@ def test_discount_and_tax():
     assert cart.discount_amount == Decimal("1.40")
     assert cart.tax_amount == Decimal("1.01")
     assert cart.total == Decimal("13.61")
+
+
+def test_apply_discount_invalid_range_raises():
+    cart = make_cart()
+    with pytest.raises(ValueError):
+        cart.apply_discount(Decimal("-1"))
+    with pytest.raises(ValueError):
+        cart.apply_discount(Decimal("101"))
